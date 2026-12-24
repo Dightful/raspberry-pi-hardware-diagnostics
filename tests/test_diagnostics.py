@@ -41,7 +41,7 @@ class DiagnosticsTests(unittest.TestCase):
         )
 
     def test_on_and_off(self):
-        for command, expected in (("on", "0\n"), ("off", "0\n")):
+        for command, expected in (("on", "1\n"), ("off", "0\n")):
             with self.subTest(command=command):
                 result = self.run_app(command)
                 self.assertEqual(result.returncode, 0, result.stderr)
