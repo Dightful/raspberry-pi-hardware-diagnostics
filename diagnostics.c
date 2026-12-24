@@ -5,7 +5,7 @@
 #include <string.h>
 #include <time.h>
 
-static const char *const led_path =
+static const char *led_path =
     "/sys/class/leds/interview-led/brightness";
 
 static int set_led(int on)
@@ -42,6 +42,10 @@ static int pause_half_second(void)
 
 int main(int argc, char *argv[])
 {
+    const char *override = getenv("DIAGNOSTICS_LED_PATH");
+    if (override != NULL && *override != '\0')
+        led_path = override;
+
     if (argc == 2 && strcmp(argv[1], "on") == 0)
         return set_led(1);
     if (argc == 2 && strcmp(argv[1], "off") == 0)
