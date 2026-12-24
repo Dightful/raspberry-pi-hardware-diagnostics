@@ -1,1 +1,3 @@
 Makefile text eol=lf
+Jenkinsfile text eol=lf
+ci/Dockerfile.jenkins text eol=lf
