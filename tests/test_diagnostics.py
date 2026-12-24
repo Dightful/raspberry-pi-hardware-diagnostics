@@ -11,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 class DiagnosticsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        binary = os.environ.get("DIAGNOSTICS_BINARY")
+        if binary:
+            cls.binary = Path(binary).resolve()
+            if not cls.binary.is_file():
+                raise FileNotFoundError(f"Diagnostics binary not found: {cls.binary}")
+            return
         cls.build = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.build.cleanup)
         cls.binary = Path(cls.build.name) / "diagnostics"
