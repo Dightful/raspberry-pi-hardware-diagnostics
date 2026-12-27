@@ -26,11 +26,11 @@ The C application writes to a Linux LED brightness interface. The laptop can run
 
 The diagram shows the intended active-high circuit using BCM GPIO17 (physical pin 11), a 330 Ω resistor and ground (physical pin 9). Confirm the actual LED configuration and wiring match before applying power. GPIO uses 3.3 V logic. The LED anode faces the resistor and the cathode connects to ground. The resistor limits current. Disconnect power before changing wiring.
 
-### Breadboard prototype
+### Hardware demonstration
 
-![Earlier breadboard prototype](docs/breadboard-prototype.jpg)
+![Red LED breadboard circuit](docs/41271.jpg)
 
-This earlier prototype photo also shows a green LED. The current application and schematic cover the red LED only. Replace this photo with a clear picture of the final red-only circuit when available.
+The photo shows the updated breadboard setup. [Watch the LED self-test video](docs/VID_20261227_160905.mp4) to see the application run on the hardware.
 
 ## Build and run
 
