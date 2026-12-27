@@ -40,11 +40,44 @@ static int pause_half_second(void)
     return 0;
 }
 
+static int blink_led(long count)
+{
+    for (long i = 0; i < count; ++i) {
+        if (set_led(1) != 0)
+            return 1;
+        if (pause_half_second() != 0) {
+            set_led(0);
+            return 1;
+        }
+        if (set_led(0) != 0)
+            return 1;
+        if (pause_half_second() != 0)
+            return 1;
+    }
+    return 0;
+}
+
 int main(int argc, char *argv[])
 {
     const char *override = getenv("DIAGNOSTICS_LED_PATH");
     if (override != NULL && *override != '\0')
         led_path = override;
+
+    if (argc == 2 && strcmp(argv[1], "self-test") == 0)
+    {
+        if (set_led(1) != 0)
+            return 1;
+        if (pause_half_second() != 0) {
+            set_led(0);
+            return 1;
+        }
+        if (set_led(0) != 0 || pause_half_second() != 0)
+            return 1;
+        if (blink_led(3) != 0)
+            return 1;
+        puts("LED output sequence completed. Verify the LED visually.");
+        return 0;
+    }
 
     if (argc == 2 && strcmp(argv[1], "on") == 0)
         return set_led(1);
@@ -61,21 +94,9 @@ int main(int argc, char *argv[])
             return 1;
         }
 
-        for (long i = 0; i < count; ++i) {
-            if (set_led(1) != 0)
-                return 1;
-            if (pause_half_second() != 0) {
-                set_led(0);
-                return 1;
-            }
-            if (set_led(0) != 0)
-                return 1;
-            if (pause_half_second() != 0)
-                return 1;
-        }
-        return 0;
+        return blink_led(count);
     }
 
-    fprintf(stderr, "Usage: %s on|off|blink COUNT\n", argv[0]);
+    fprintf(stderr, "Usage: %s on|off|blink COUNT|self-test\n", argv[0]);
     return 1;
 }

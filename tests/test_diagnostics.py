@@ -75,3 +75,14 @@ class DiagnosticsTests(unittest.TestCase):
                 result = self.run_app(*args, path=missing)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("Cannot open LED interface", result.stderr)
+
+    def test_self_test_finishes_off(self):
+        result = self.run_app("self-test")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("LED output sequence completed", result.stdout)
+        self.assertEqual(self.led.read_text(encoding="ascii"), "0\n")
+
+    def test_self_test_missing_interface(self):
+        result = self.run_app("self-test", path=Path(self.temp.name) / "missing" / "brightness")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Cannot open LED interface", result.stderr)
