@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="245" viewBox="0 0 760 245">
+  <rect width="760" height="245" fill="#ffffff"/>
+  <g fill="#172b4d" font-family="Arial,sans-serif">
+    <text x="24" y="32" font-size="20" font-weight="bold">Red LED diagnostic circuit</text>
+    <text x="25" y="82" font-size="15">GPIO17</text>
+    <text x="25" y="101" font-size="13">Physical 11</text>
+    <text x="644" y="82" font-size="15">GND</text>
+    <text x="620" y="101" font-size="13">Physical 9</text>
+    <text x="233" y="82" font-size="15">R1 · 330 Ω</text>
+    <text x="420" y="180" font-size="15">D1 · Red LED</text>
+    <text x="24" y="222" font-size="13">BCM numbering · 3.3 V output · Anode toward R1, cathode toward GND</text>
+  </g>
+  <g stroke="#172b4d" stroke-width="3" fill="none" stroke-linejoin="round">
+    <path d="M115 115 H235 M335 115 H430 M465 115 H635"/>
+    <rect x="235" y="103" width="100" height="24" fill="#fff"/>
+    <path d="M430 99 L465 115 L430 131 Z M465 98 V132"/>
+    <circle cx="115" cy="115" r="4" fill="#fff"/>
+    <path d="M635 115 V130 M620 130 H650 M625 137 H645 M630 144 H640"/>
+  </g>
+  <g stroke="#c62828" stroke-width="2.5" fill="none">
+    <path d="M440 94 l15 -17 m-8 2 l8 -2 -1 8 M454 98 l15 -17 m-8 2 l8 -2 -1 8"/>
+  </g>
+</svg>
